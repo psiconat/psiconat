@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLF-C02 · Guía visual</title>
+<style>
+:root{--or:#f58536;--gr:#3fa34d;--pu:#8c4fff;--bl:#2e7de0;--rd:#e5484d;--yl:#f2b600;--tl:#12a594;--pk:#e0489b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f4f6fb;color:#1b2430}
+header{background:#232f3e;color:#fff;padding:16px 20px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.8;font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px;background:#fff;position:sticky;top:0;box-shadow:0 1px 4px #0002}
+nav button{border:0;padding:8px 12px;border-radius:20px;font-weight:600;cursor:pointer;background:#e8ecf4}
+nav button.on{background:#232f3e;color:#fff}nav button.soon{opacity:.45}
+section{display:none;padding:18px 20px;max-width:1100px;margin:auto}section.on{display:block}
+h2{margin:0 0 4px}.sub{color:#556;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#fff;border-radius:14px;padding:14px;border-top:6px solid var(--c);box-shadow:0 2px 6px #0001}
+.card .ic{font-size:34px}.card h3{margin:4px 0;color:var(--c);font-size:16px}.card p{margin:0;font-size:14px;line-height:1.4}
+mark{background:var(--c,#fff3a8);color:#fff;padding:0 5px;border-radius:5px;font-weight:700}
+mark.o{--c:var(--or)}mark.g{--c:var(--gr)}mark.p{--c:var(--pu)}mark.b{--c:var(--bl)}mark.r{--c:var(--rd)}mark.t{--c:var(--tl)}mark.k{--c:var(--pk)}mark.y{--c:var(--yl);color:#222}
+.o{--c:var(--or)}.g{--c:var(--gr)}.p{--c:var(--pu)}.b{--c:var(--bl)}.r{--c:var(--rd)}.t{--c:var(--tl)}.k{--c:var(--pk)}.y{--c:var(--yl)}
+.box{background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 2px 6px #0001}
+.box h3{margin:0 0 8px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #e3e7ef;text-align:left}th{background:#232f3e;color:#fff}
+.tip{background:#fff8dc;border-left:6px solid var(--yl);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+.q{margin:8px 0}.q button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px;border:2px solid #dde;border-radius:8px;background:#fff;cursor:pointer;font-size:14px}
+.q button.ok{border-color:var(--gr);background:#e6f6e8}.q button.no{border-color:var(--rd);background:#fde8e8}
+</style></head><body>
+<header><h1>☁️ AWS Cloud Practitioner · CLF-C02</h1><p>65 preguntas · 90 min · aprueba con 700/1000 · Examen: 23 dic</p></header>
+<nav id="nav"></nav>
+
+<section id="t1" class="on">
+<h2>1 · Conceptos de nube <small>(24 % del examen)</small></h2>
+<p class="sub">Color = idea clave. Memoriza el icono + color + palabra resaltada.</p>
+
+<div class="box"><h3>💡 6 ventajas de la nube</h3><div class="grid">
+<div class="card o"><div class="ic">💸</div><h3>Gasto variable</h3><p>Cambias gasto fijo (CapEx) por <mark class="o">gasto variable</mark> (OpEx): pagas solo lo que usas.</p></div>
+<div class="card g"><div class="ic">🏭</div><h3>Economías de escala</h3><p>Millones de clientes → <mark class="g">costos más bajos</mark> por unidad.</p></div>
+<div class="card b"><div class="ic">🎯</div><h3>Deja de adivinar capacidad</h3><p>Escalas arriba o abajo según demanda. <mark class="b">Elasticidad</mark>.</p></div>
+<div class="card p"><div class="ic">🚀</div><h3>Velocidad y agilidad</h3><p>Recursos en <mark class="p">minutos</mark>; innovas más rápido.</p></div>
+<div class="card r"><div class="ic">🏢</div><h3>Sin centros de datos</h3><p>No gastas en <mark class="r">mantener</mark> hardware; te enfocas en el negocio.</p></div>
+<div class="card t"><div class="ic">🌍</div><h3>Global en minutos</h3><p>Despliegas en <mark class="t">varias Regiones</mark> con baja latencia.</p></div>
+</div>
+<div class="tip">🧠 Truco: <b>G-E-A-V-C-G</b> → Gasto, Economías, Adivinar, Velocidad, Centros, Global.</div></div>
+
+<div class="box"><h3>🌐 Infraestructura global</h3><div class="grid">
+<div class="card b"><div class="ic">🗺️</div><h3>Región</h3><p>Área geográfica con <mark class="b">≥3 AZ</mark>. Elige por <mark class="b">latencia, costo, cumplimiento, servicios</mark>.</p></div>
+<div class="card g"><div class="ic">🏬</div><h3>Zona de disponibilidad (AZ)</h3><p>Uno o más centros de datos <mark class="g">aislados</mark> dentro de una Región. Base de la <mark class="g">alta disponibilidad</mark>.</p></div>
+<div class="card o"><div class="ic">📡</div><h3>Ubicación perimetral (Edge)</h3><p>Puntos de CloudFront para <mark class="o">entregar contenido cerca</mark> del usuario.</p></div>
+</div></div>
+
+<div class="box"><h3>🏛️ Modelos de servicio y de despliegue</h3>
+<table><tr><th>Modelo</th><th>Tú administras</th><th>Ejemplo</th></tr>
+<tr><td><mark class="r">IaaS</mark> 🧱</td><td>SO, apps, datos (más control)</td><td>EC2</td></tr>
+<tr><td><mark class="o">PaaS</mark> 🛠️</td><td>Solo apps y datos</td><td>Elastic Beanstalk, RDS</td></tr>
+<tr><td><mark class="g">SaaS</mark> 📦</td><td>Solo usar el software</td><td>Gmail, Amazon Chime</td></tr></table>
+<br><table><tr><th>Despliegue</th><th>Idea</th></tr>
+<tr><td><mark class="b">Nube</mark> ☁️</td><td>Todo en AWS</td></tr>
+<tr><td><mark class="p">Híbrida</mark> 🔗</td><td>Nube + local conectados (VPN / Direct Connect)</td></tr>
+<tr><td><mark class="y">On-premises</mark> 🏢</td><td>Nube privada local</td></tr></table></div>
+
+<div class="box"><h3>🏗️ Well-Architected: 6 pilares</h3><div class="grid">
+<div class="card y"><div class="ic">⚙️</div><h3>Excelencia operativa</h3><p>Operar, monitorear y <mark class="y">mejorar</mark> procesos.</p></div>
+<div class="card r"><div class="ic">🔒</div><h3>Seguridad</h3><p>Proteger datos y sistemas. <mark class="r">Privilegio mínimo</mark>.</p></div>
+<div class="card b"><div class="ic">🛡️</div><h3>Fiabilidad</h3><p><mark class="b">Recuperarse</mark> de fallos y escalar.</p></div>
+<div class="card p"><div class="ic">⚡</div><h3>Eficiencia de rendimiento</h3><p>Usar bien los recursos según la demanda.</p></div>
+<div class="card g"><div class="ic">💰</div><h3>Optimización de costos</h3><p>Evitar gasto innecesario.</p></div>
+<div class="card t"><div class="ic">🌱</div><h3>Sostenibilidad</h3><p>Reducir el <mark class="t">impacto ambiental</mark>.</p></div>
+</div></div>
+
+<div class="box"><h3>🧭 Otros conceptos que caen</h3><div class="grid">
+<div class="card k"><div class="ic">🧩</div><h3>CAF – 6 perspectivas</h3><p><mark class="k">Negocio, Personas, Gobernanza</mark>, <mark class="k">Plataforma, Seguridad, Operaciones</mark>.</p></div>
+<div class="card o"><div class="ic">🚚</div><h3>Estrategias de migración</h3><p><mark class="o">Rehost</mark> (lift &amp; shift), <mark class="o">Replatform</mark>, <mark class="o">Refactor</mark>, <mark class="o">Repurchase</mark>, <mark class="o">Retire</mark>, <mark class="o">Retain</mark>.</p></div>
+<div class="card b"><div class="ic">📈</div><h3>Escalabilidad vs. elasticidad</h3><p><mark class="b">Escalar</mark> = crecer. <mark class="b">Elasticidad</mark> = crecer <i>y</i> encoger automático.</p></div>
+<div class="card g"><div class="ic">♻️</div><h3>Alta disponibilidad vs. tolerancia a fallos</h3><p><mark class="g">HA</mark>: poca caída. <mark class="g">Tolerancia a fallos</mark>: cero interrupción.</p></div>
+</div></div>
+
+<div class="box"><h3>📝 Mini-quiz</h3><div id="quiz1"></div></div>
+</section>
+
+<section id="t2"><h2>2 · Seguridad y cumplimiento <small>(30 %)</small></h2><p class="sub">Próximamente.</p></section>
+<section id="t3"><h2>3 · Cómputo</h2><p class="sub">Próximamente.</p></section>
+<section id="t4"><h2>4 · Almacenamiento</h2><p class="sub">Próximamente.</p></section>
+<section id="t5"><h2>5 · Redes</h2><p class="sub">Próximamente.</p></section>
+<section id="t6"><h2>6 · Bases de datos, IA y más</h2><p class="sub">Próximamente.</p></section>
+<section id="t7"><h2>7 · Monitoreo y gestión</h2><p class="sub">Próximamente.</p></section>
+<section id="t8"><h2>8 · Facturación y soporte <small>(12 %)</small></h2><p class="sub">Próximamente.</p></section>
+
+<script>
+const names=["1 Conceptos","2 Seguridad","3 Cómputo","4 Almacenam.","5 Redes","6 BD/IA","7 Monitoreo","8 Costos"];
+const nav=document.getElementById('nav');
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;if(i>0)b.className='soon';
+b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById('t'+(i+1)).classList.add('on');
+nav.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};nav.appendChild(b)});
+nav.firstChild.classList.add('on');
+const Q=[["¿Qué ventaja cambia CapEx por OpEx?",["Gasto variable","Economías de escala","Alcance global"],0],
+["¿Cuántas AZ mínimo tiene una Región?",["1","2","3"],2],
+["¿Qué modelo te da más control del SO?",["SaaS","PaaS","IaaS"],2],
+["¿Qué pilar trata de recuperarse de fallos?",["Fiabilidad","Seguridad","Sostenibilidad"],0],
+["Migrar sin cambios (lift & shift) se llama…",["Refactor","Rehost","Retire"],1]];
+const qd=document.getElementById('quiz1');
+Q.forEach(([t,o,a])=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+t+'</b>';
+o.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{b.classList.add(i==a?'ok':'no')};d.appendChild(b)});qd.appendChild(d)});
+</script></body></html>

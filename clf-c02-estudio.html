@@ -74,7 +74,50 @@ mark.o{--c:var(--or)}mark.g{--c:var(--gr)}mark.p{--c:var(--pu)}mark.b{--c:var(--
 <div class="box"><h3>📝 Mini-quiz</h3><div id="quiz1"></div></div>
 </section>
 
-<section id="t2"><h2>2 · Seguridad y cumplimiento <small>(30 %)</small></h2><p class="sub">Próximamente.</p></section>
+<section id="t2"><h2>2 · Seguridad y cumplimiento <small>(30 % del examen)</small></h2>
+<p class="sub">Rojo = seguridad. Aprende primero la regla de oro y luego cada servicio con su "frase clave".</p>
+
+<div class="box"><h3>🤝 Responsabilidad compartida</h3><div class="grid">
+<div class="card o"><div class="ic">🏢</div><h3>AWS: seguridad <u>DE</u> la nube</h3><p>Hardware, <mark class="o">centros de datos</mark>, red global, hipervisor, servicios gestionados.</p></div>
+<div class="card b"><div class="ic">👤</div><h3>Cliente: seguridad <u>EN</u> la nube</h3><p><mark class="b">Datos</mark>, IAM, configuración, SO invitado, firewall, cifrado.</p></div>
+</div>
+<div class="tip">🧠 "DE" = de AWS (lo físico). "EN" = en tu cuenta (lo que configuras). Si es <b>gestionado</b> (RDS, S3), AWS asume más; si es <b>EC2</b>, tú parchas el SO.</div></div>
+
+<div class="box"><h3>🔑 IAM · Identidad y acceso</h3><div class="grid">
+<div class="card r"><div class="ic">👑</div><h3>Usuario raíz</h3><p>Cuenta original. <mark class="r">Actívale MFA</mark> y no lo uses a diario.</p></div>
+<div class="card r"><div class="ic">🧑</div><h3>Usuario / Grupo</h3><p>Usuario = persona o app. Grupo = conjunto de usuarios con <mark class="r">permisos comunes</mark>.</p></div>
+<div class="card r"><div class="ic">🎭</div><h3>Rol</h3><p>Permisos <mark class="r">temporales</mark> asumidos por usuarios, servicios (EC2) u otras cuentas. Sin contraseña fija.</p></div>
+<div class="card r"><div class="ic">📜</div><h3>Política</h3><p>Documento JSON que <mark class="r">permite o niega</mark> acciones. Aplica <mark class="r">privilegio mínimo</mark>.</p></div>
+<div class="card r"><div class="ic">📱</div><h3>MFA</h3><p>Segundo factor (app o llave). <mark class="r">Capa extra</mark> de seguridad.</p></div>
+<div class="card r"><div class="ic">🪪</div><h3>IAM Identity Center</h3><p><mark class="r">Inicio de sesión único (SSO)</mark> para varias cuentas y apps.</p></div>
+</div></div>
+
+<div class="box"><h3>🛡️ Servicios de seguridad: frase clave</h3>
+<table><tr><th>Servicio</th><th>Frase clave</th></tr>
+<tr><td>🛑 <mark class="r">Shield</mark></td><td>Protección contra <b>DDoS</b> (Standard gratis)</td></tr>
+<tr><td>🧱 <mark class="r">WAF</mark></td><td><b>Firewall web</b> (capa 7): bloquea SQL injection y XSS</td></tr>
+<tr><td>🕵️ <mark class="r">GuardDuty</mark></td><td><b>Detección de amenazas</b> inteligente en tu cuenta</td></tr>
+<tr><td>🔍 <mark class="r">Inspector</mark></td><td><b>Escanea vulnerabilidades</b> en EC2, contenedores y Lambda</td></tr>
+<tr><td>🔎 <mark class="r">Macie</mark></td><td>Descubre <b>datos sensibles (PII)</b> en S3</td></tr>
+<tr><td>🗝️ <mark class="r">KMS</mark></td><td><b>Crea y administra claves</b> de cifrado</td></tr>
+<tr><td>🔐 <mark class="r">CloudHSM</mark></td><td><b>Hardware dedicado</b> para claves (tú controlas)</td></tr>
+<tr><td>🤫 <mark class="r">Secrets Manager</mark></td><td>Guarda y <b>rota secretos</b> (contraseñas, claves de API)</td></tr>
+<tr><td>👥 <mark class="r">Cognito</mark></td><td><b>Registro e inicio de sesión</b> de usuarios de tu app</td></tr>
+<tr><td>📄 <mark class="r">Artifact</mark></td><td>Descarga <b>informes de cumplimiento</b> (SOC, ISO)</td></tr>
+<tr><td>📊 <mark class="r">Security Hub</mark></td><td><b>Vista central</b> de alertas de seguridad</td></tr>
+<tr><td>🔬 <mark class="r">Detective</mark></td><td><b>Investiga</b> la causa de un hallazgo</td></tr>
+<tr><td>📋 <mark class="r">ACM</mark></td><td>Certificados <b>SSL/TLS</b></td></tr></table></div>
+
+<div class="box"><h3>⚔️ No los confundas</h3>
+<table><tr><th>Par</th><th>Diferencia</th></tr>
+<tr><td><mark class="p">Security Group</mark> vs <mark class="p">NACL</mark></td><td>SG: a nivel de <b>instancia</b>, con estado (stateful), solo permite. NACL: a nivel de <b>subred</b>, sin estado, permite y niega.</td></tr>
+<tr><td><mark class="r">Shield</mark> vs <mark class="r">WAF</mark></td><td>Shield = DDoS. WAF = ataques web (SQLi, XSS).</td></tr>
+<tr><td><mark class="r">GuardDuty</mark> vs <mark class="r">Inspector</mark></td><td>GuardDuty = amenazas activas. Inspector = vulnerabilidades en recursos.</td></tr>
+<tr><td><mark class="r">KMS</mark> vs <mark class="r">CloudHSM</mark></td><td>KMS = gestionado. CloudHSM = hardware dedicado, tú controlas.</td></tr>
+<tr><td><mark class="r">Cognito</mark> vs <mark class="r">IAM</mark></td><td>Cognito = usuarios de tu app. IAM = personal y servicios de AWS.</td></tr></table></div>
+
+<div class="box"><h3>📝 Mini-quiz</h3><div id="quiz2"></div></div>
+</section>
 <section id="t3"><h2>3 · Cómputo</h2><p class="sub">Próximamente.</p></section>
 <section id="t4"><h2>4 · Almacenamiento</h2><p class="sub">Próximamente.</p></section>
 <section id="t5"><h2>5 · Redes</h2><p class="sub">Próximamente.</p></section>
@@ -85,7 +128,7 @@ mark.o{--c:var(--or)}mark.g{--c:var(--gr)}mark.p{--c:var(--pu)}mark.b{--c:var(--
 <script>
 const names=["1 Conceptos","2 Seguridad","3 Cómputo","4 Almacenam.","5 Redes","6 BD/IA","7 Monitoreo","8 Costos"];
 const nav=document.getElementById('nav');
-names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;if(i>0)b.className='soon';
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;if(i>1)b.className='soon';
 b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById('t'+(i+1)).classList.add('on');
 nav.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};nav.appendChild(b)});
 nav.firstChild.classList.add('on');
@@ -94,7 +137,8 @@ const Q=[["¿Qué ventaja cambia CapEx por OpEx?",["Gasto variable","Economías 
 ["¿Qué modelo te da más control del SO?",["SaaS","PaaS","IaaS"],2],
 ["¿Qué pilar trata de recuperarse de fallos?",["Fiabilidad","Seguridad","Sostenibilidad"],0],
 ["Migrar sin cambios (lift & shift) se llama…",["Refactor","Rehost","Retire"],1]];
-const qd=document.getElementById('quiz1');
-Q.forEach(([t,o,a])=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+t+'</b>';
-o.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{b.classList.add(i==a?'ok':'no')};d.appendChild(b)});qd.appendChild(d)});
+function mk(id,Q){const qd=document.getElementById(id);Q.forEach(([t,o,a])=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+t+'</b>';
+o.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{b.classList.add(i==a?'ok':'no')};d.appendChild(b)});qd.appendChild(d)})}
+mk('quiz1',Q);
+mk('quiz2',[["¿Quién protege el hardware de los centros de datos?",["AWS","El cliente","Ambos"],0],["¿Qué servicio descubre PII en S3?",["Inspector","Macie","Shield"],1],["¿Qué protege contra DDoS?",["WAF","GuardDuty","Shield"],2],["¿Qué ofrece permisos temporales sin contraseña fija?",["Rol IAM","Usuario raíz","Grupo"],0],["¿Dónde descargas informes de cumplimiento?",["Artifact","Config","Detective"],0],["Security Group opera a nivel de…",["Subred","Instancia","Región"],1]]);
 </script></body></html>
